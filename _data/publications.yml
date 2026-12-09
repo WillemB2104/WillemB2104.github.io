@@ -19,7 +19,7 @@
   doi: "10.1038/s41398-026-04078-3"
   url: "https://doi.org/10.1038/s41398-026-04078-3"
   year: 2026
-  citations: 1
+  citations: 2
 
 - title: "Structural brain differences associated with panic disorder: an ENIGMA-Anxiety Working Group mega-analysis of 4924 individuals worldwide"
   authors: "Han, L.K.M., <strong>Bruin, W.B.</strong>, Bas-Hoogendam, J.M., Groenewold, N.A., Hilbert, K., Winkler, A.M., Zugman, A., Asami, T., Barber, J.P., Benedetti, F., Blair, R.J.R., Böhnlein, J., Brambilla, P., Breuer, F., Buckner, R.L., Bülow, R., Calkins, M.E., Chechko, N., Dannlowski, U., Dohm, K., Domschke, K., Dresler, T., Erhardt-Lehmann, A., Fonzo, G.A., Forstner, A.J., Grabe, H.J., Grotegerd, D., Gur, R.E., Gur, R.C., Harmer, C., Hofmann, D., van den Heuvel, O.A., Jahanshad, N., Kircher, T.T.J., Koch, K., Laansma, M.A., Langhammer, T., Lee, S.H., Leehr, E.J., Maggioni, E., Marino, C.E., Meinert, S., Meinert, H., Milrod, B., Mwangi, B., Nielsen, J.A., Ohrmann, P., Pantazatos, S.P., Paulus, M.P., Penninx, B.W., Poletti, S., Reinecke, A., Ridderbusch, I.C., Rjabtsenkov, P., Sämann, P.G., Satterthwaite, T.D., Schmaal, L., Schrammen, E., Soares, J.C., Solomonov, N., Stein, M.B., Straube, B., Straube, T., Suarez-Jimenez, B., Smoller, J.W., Talati, A., Thomopoulos, S.I., Vazquez, C.E., Völzke, H., Wittfeld, K., Wu, M.J., Yang, Y., Zunta Soares, G.B., Lueken, U., Thompson, P.M., Pine, D.S., Stein, D.J., van der Wee, N.J.A., Veltman, D.J., Aghajani, M."
@@ -99,7 +99,7 @@
   doi: "10.1038/s44220-023-00173-2"
   url: "https://doi.org/10.1038/s44220-023-00173-2"
   year: 2024
-  citations: 12
+  citations: 13
 
 - title: "Pharmacological and Psychological Treatment Have Common and Specific Effects on Brain Activity in Obsessive-Compulsive Disorder"
   authors: "van der Straten, A., <strong>Bruin, W.</strong>, van de Mortel, L., ten Doesschate, F., Merkx, M.J.M., de Koning, P., Vulink, N., Figee, M., van den Heuvel, O.A., Denys, D., van Wingen, G."
@@ -129,7 +129,7 @@
   doi: "10.1038/s41380-023-02077-0"
   url: "https://doi.org/10.1038/s41380-023-02077-0"
   year: 2023
-  citations: 90
+  citations: 91
 
 - title: "Development and validation of a multimodal neuroimaging biomarker for electroconvulsive therapy outcome in depression: a multicenter machine learning analysis"
   authors: "<strong>Bruin, W.B.</strong>, Oltedal, L., Bartsch, H., Abbott, C., Argyelan, M., Barbour, T., Camprodon, J., Chowdhury, S., Espinoza, R., Mulders, P., Narr, K., Oudega, M., Rhebergen, D., ten Doesschate, F., Tendolkar, I., van Eijndhoven, P., van Exel, E., van Verseveld, M., Wade, B., van Waarde, J., Zhutovsky, P., Dols, A., van Wingen, G."
@@ -209,7 +209,7 @@
   doi: "10.1038/s41398-020-0705-1"
   url: "https://doi.org/10.1038/s41398-020-0705-1"
   year: 2020
-  citations: 609
+  citations: 612
 
 - title: "Dealing with missing data, small sample sizes, and heterogeneity in machine learning studies of brain disorders"
   authors: "Thomas, R.M., <strong>Bruin, W.</strong>, Zhutovsky, P., van Wingen, G."

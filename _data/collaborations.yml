@@ -5,14 +5,14 @@
   name: "Netherlands"
   lat: 52.2
   lon: 5.3
-  papers: 25
+  papers: 26
   home: true
 
 - code: "US"
   name: "United States"
   lat: 39.5
   lon: -98.4
-  papers: 20
+  papers: 21
   home: false
 
 - code: "NO"
@@ -26,83 +26,83 @@
   name: "South Africa"
   lat: -30.6
   lon: 22.9
-  papers: 13
+  papers: 14
   home: false
 
 - code: "DE"
   name: "Germany"
   lat: 51.2
   lon: 10.4
-  papers: 12
+  papers: 13
   home: false
 
 - code: "ES"
   name: "Spain"
   lat: 40.3
   lon: -3.7
-  papers: 12
+  papers: 13
   home: false
 
 - code: "GB"
   name: "United Kingdom"
   lat: 54.0
   lon: -2.0
-  papers: 10
+  papers: 11
   home: false
 
 - code: "IT"
   name: "Italy"
   lat: 42.8
   lon: 12.6
-  papers: 10
+  papers: 11
   home: false
 
 - code: "SE"
   name: "Sweden"
   lat: 62.0
   lon: 15.0
-  papers: 10
+  papers: 11
   home: false
 
 - code: "AU"
   name: "Australia"
   lat: -25.3
   lon: 133.8
-  papers: 9
+  papers: 10
   home: false
 
 - code: "BR"
   name: "Brazil"
   lat: -14.2
   lon: -51.9
-  papers: 8
-  home: false
-
-- code: "CA"
-  name: "Canada"
-  lat: 56.1
-  lon: -106.3
-  papers: 8
+  papers: 9
   home: false
 
 - code: "CN"
   name: "China"
   lat: 35.9
   lon: 104.2
-  papers: 8
+  papers: 9
   home: false
 
 - code: "JP"
   name: "Japan"
   lat: 36.2
   lon: 138.3
-  papers: 8
+  papers: 9
   home: false
 
 - code: "KR"
   name: "South Korea"
   lat: 35.9
   lon: 127.8
+  papers: 9
+  home: false
+
+- code: "CA"
+  name: "Canada"
+  lat: 56.1
+  lon: -106.3
   papers: 8
   home: false
 
@@ -120,18 +120,18 @@
   papers: 6
   home: false
 
+- code: "DK"
+  name: "Denmark"
+  lat: 56.1
+  lon: 9.5
+  papers: 6
+  home: false
+
 - code: "IN"
   name: "India"
   lat: 20.6
   lon: 79.0
   papers: 6
-  home: false
-
-- code: "DK"
-  name: "Denmark"
-  lat: 56.1
-  lon: 9.5
-  papers: 5
   home: false
 
 - code: "PT"
@@ -148,6 +148,13 @@
   papers: 3
   home: false
 
+- code: "AT"
+  name: "Austria"
+  lat: 47.6
+  lon: 14.1
+  papers: 2
+  home: false
+
 - code: "FR"
   name: "France"
   lat: 46.6
@@ -155,11 +162,11 @@
   papers: 2
   home: false
 
-- code: "AT"
-  name: "Austria"
-  lat: 47.6
-  lon: 14.1
-  papers: 1
+- code: "TR"
+  name: "Turkey"
+  lat: 39.0
+  lon: 35.2
+  papers: 2
   home: false
 
 - code: "CZ"
@@ -194,12 +201,5 @@
   name: "Russia"
   lat: 57.0
   lon: 60.0
-  papers: 1
-  home: false
-
-- code: "TR"
-  name: "Turkey"
-  lat: 39.0
-  lon: 35.2
   papers: 1
   home: false

@@ -41,6 +41,9 @@ groups, and of [GEMRIC](https://mmiv.no/gemric/).
 *Research on Juvenile Mood Disorders*, carried out with the ENIGMA consortium at USC, Los Angeles.
 [Interview with the KNAW](https://www.knaw.nl/interview-van-der-gaag-beurs-willem-bruin-onderzoek-naar-stemmingsstoornissen-bij-jongeren)
 
+**Selected participant**, ECNP New Frontiers Meeting, *AI in Mental Health: Transforming
+Diagnostics, Therapeutics and Care*, Nice, 2027
+
 **Selected Early Career Scientist**, ECNP Workshop on Neuropsychopharmacology,
 Nice, 2019
 

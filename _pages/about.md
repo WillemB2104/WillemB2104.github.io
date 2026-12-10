@@ -78,7 +78,7 @@ groups, and within [**GEMRIC**](https://mmiv.no/gemric/), a global collaboration
 studying electroconvulsive therapy, together spanning more than seventy sites
 worldwide.
 
-For ENIGMA-OCD, I developed the consortium’s first shared mega-analytic framework for functional MRI across thousands of individuals at sites around the world. The framework has since been adopted by other working groups.
+For ENIGMA-OCD, I led the consortium’s first mega-analysis of functional MRI in which data from thousands of individuals at sites around the world were processed with one shared pipeline. That approach has since been adopted by other working groups.
 
 {% include collaboration-map.html %}
 

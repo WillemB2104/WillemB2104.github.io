@@ -24,7 +24,7 @@ PhD daily supervisor and co-promotor, and supervisor of MSc research students fo
 Member of the
 [ENIGMA-OCD](https://enigma.ini.usc.edu/ongoing/enigma-ocd-working-group/) and
 [ENIGMA-ANXIETY](https://enigma.ini.usc.edu/ongoing/enigma-anxiety/) working
-groups, and of [GEMRIC](https://mmiv.no/gemric/).
+groups, of [GEMRIC](https://mmiv.no/gemric/), of the Generation R Study and of MEGA-OCD.
 
 ## Grants and awards
 

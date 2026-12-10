@@ -55,6 +55,14 @@ age from their brain scan alone; applied to a new individual, the gap between
 the guessed age and their real age becomes a simple summary of whether their
 brain looks older or younger than expected.
 
+In the largest study of its kind, covering 4,312 young people from 92 sites in
+the ENIGMA-Anxiety consortium, the brains of young people with an anxiety
+disorder looked slightly older on average than expected for their age. The
+effect is small and cannot diagnose individuals, and a single scan cannot show
+whether these brains actually mature faster, which is  why tracking the
+same people over time matters
+([Bruin et al., 2026, *Nature Mental Health*](https://doi.org/10.1038/s44220-026-00764-9)).
+
 A **KNAW Ter Meulen Beurs** supports an international extension of this line of research with the University of Southern California and the University of Michigan. Using scans from roughly 15,000 young people across more than thirty countries, this work aims to develop reference curves that capture normative variation in brain development across the population, and identify individual deviations across the full spectrum of mental health disorders.
 
 

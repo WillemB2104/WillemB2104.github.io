@@ -59,7 +59,7 @@ In the largest study of its kind, covering 4,312 young people from 92 sites in
 the ENIGMA-Anxiety consortium, the brains of young people with an anxiety
 disorder looked slightly older on average than expected for their age. The
 effect is small and cannot diagnose individuals, and a single scan cannot show
-whether these brains actually mature faster, which is  why tracking the
+whether these brains actually mature faster, which is exactly why following the
 same people over time matters
 ([Bruin et al., 2026, *Nature Mental Health*](https://doi.org/10.1038/s44220-026-00764-9)).
 
@@ -111,7 +111,7 @@ how far it still is from being clinically useful.
 Key papers
 {: .section-label}
 
-- Han, Bruin, et al. (2025). *Structural brain differences associated with panic disorder: an ENIGMA-Anxiety Working Group mega-analysis of 4,924 individuals worldwide.* **Molecular Psychiatry.** Shared first author.
+- Han, Bruin, et al. (2026). *Structural brain differences associated with panic disorder: an ENIGMA-Anxiety Working Group mega-analysis of 4,924 individuals worldwide.* **Molecular Psychiatry.** Shared first author.
   [Link](https://www.nature.com/articles/s41380-025-03376-4)
 
 - Bruin et al. (2024). *Brain-based classification of youth with anxiety disorders: transdiagnostic examinations within the ENIGMA-Anxiety database using machine learning.* **Nature Mental Health.**
@@ -184,10 +184,10 @@ variation as a nuisance, my work examines how it shapes the measurements and
 predictions we make, and what it takes for a finding to hold up in spite of
 it.
 
-For ENIGMA-OCD I developed the consortium's first shared framework for
-analysing brain activity data across all of its sites at once; it has since
-been adopted by more than ten other ENIGMA working groups studying different
-disorders. I have also worked on the quieter problems that decide whether such
+For ENIGMA-OCD I led the consortium's first analysis of brain activity data
+from all of its sites processed with one shared pipeline (HALFpipe); that
+approach has since been adopted by more than ten other ENIGMA working groups
+studying different disorders. I have also worked on the quieter problems that decide whether such
 analyses can be trusted: missing data, scanner differences between sites, and
 how models should be validated.
 

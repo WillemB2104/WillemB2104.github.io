@@ -12,6 +12,10 @@ Part of the work is explaining it both within and beyond academia: to clinicians
 
 ## Interviews and public engagement
 
+**Hoe oud is je brein? Bij angstige jongeren net wat ouder dan hun paspoort zegt**
+*Leiden University*, December 2026. On our Nature Mental Health study of 'brain age' in 4,312 young people from 92 sites in the ENIGMA-Anxiety consortium, the largest of its kind: on average, the brains of young people with an anxiety disorder look slightly older than expected for their age. I coordinated the study with Moji Aghajani. In Dutch.
+[Read it in full](https://www.universiteitleiden.nl/nieuws/2026/12/hoe-oud-is-je-brein-bij-angstige-jongeren-net-wat-ouder-dan-hun-paspoort-zegt)
+
 **KNAW-beurs maakt internationaal onderzoek naar psychische aandoeningen bij jongeren mogelijk**
 *Leiden University*, September 2026. On the KNAW Ter Meulen Beurs supporting six weeks
 of work with the University of Southern California and the University of Michigan,
@@ -28,7 +32,7 @@ countries to build what amounts to a growth curve for the brain. In Dutch.
 [Read it in full](https://psychiatryamsterdam.nl/clinical-data-predict-the-outcome-of-cognitive-behavioural-therapy-in-obsessive-compulsive-disorder/)
 
 **Onderzoek naar stemmingsstoornissen bij jongeren**
-*Royal Netherlands Academy of Arts and Sciences (KNAW)*, 2024. On the Van der Gaag grant, and on using and normative modelling to study brain development in clinically anxious youth. In Dutch.
+*Royal Netherlands Academy of Arts and Sciences (KNAW)*, 2024. On the Van der Gaag grant, and on using normative modelling to study brain development in clinically anxious youth. In Dutch.
 [Read it in full](https://www.knaw.nl/interview-van-der-gaag-beurs-willem-bruin-onderzoek-naar-stemmingsstoornissen-bij-jongeren)
 
 **Zoektocht naar biomarkers voor psychische aandoeningen**
@@ -44,7 +48,7 @@ countries to build what amounts to a growth curve for the brain. In Dutch.
 [Read it in full](https://nedkad.nl/nieuws/een-gesprek-over-biomarkers-en-machine-learning-in-de-psychiatrie/)
 
 **Functional connectivity brain changes involving linkages between cognition and motor function are discerned in OCD patients**
-*Brain & Behavior Research Foundation*, July 2023. A feature on our Molecular Psychiatry study, which pooled resting-state fMRI data from 1,024 patients with OCD and 1,028 healthy controls across 28 independent samples from the ENIGMA-OCD consortium. The study identified widespread reductions in functional connectivity, particularly within the sensorimotor network, highlighting the involvement of brain networks beyond the traditionally studied frontostriatal circuitry in OCD pathophysiology.
+*Brain & Behavior Research Foundation*, July 2023. A feature on our Molecular Psychiatry study, which pooled resting-state fMRI data from 1,024 patients with OCD and 1,028 healthy controls from the ENIGMA-OCD consortium. We identified widespread reductions in functional connectivity, particularly within the sensorimotor network, highlighting the involvement of brain networks beyond those typically studied in OCD.
 [Read it in full](https://bbrfoundation.org/content/functional-connectivity-brain-changes-involving-linkages-between-cognition-and-motor)
 
 **"Ik zie niet alleen maar nullen en enen, maar ook patiënten"**
@@ -56,19 +60,22 @@ countries to build what amounts to a growth curve for the brain. In Dutch.
 **Dissecting Anxiety Through Brain Age Prediction**, Symposium co-host and speaker, Society of Biological Psychiatry Annual Meeting, New York
 *2026*
 
-**Neuroimaging Biomarkers in Psychiatry**, Guest lecture, Imaging Genetics Center, Mark & Mary Stevens Neuroimaging & Informatics, Institute, Keck School of Medicine, University of Southern California
+**Neuroimaging Biomarkers in Psychiatry**, Guest lecture, Imaging Genetics Center, Mark & Mary Stevens Neuroimaging & Informatics Institute, Keck School of Medicine, University of Southern California
 *2024 and 2025*
 
 **Machine Learning for Precision Psychiatry: Opportunities and Challenges**
 Guest lecture, MICAN MSc course, Education and Child Studies, Leiden University
-*2024 and 2025*
+*2024, 2025 and 2026*
 
 **Individual prediction of ECT response in depression using multicentre neuroimaging data: for the GEMRIC consortium**, Invited speaker ENIGMA-symposium, Society of Biological Psychiatry Annual Meeting, Chicago
 *2019*
 
 ## Conference presentations
 
-**ECNP Workshop for Early Career Scientists in Europe**, Selected as an Early Career Scientist. 
+**35th ECNP Congress**, Poster: Brain morphology in juvenile anxiety disorders: transdiagnostic examinations using big data and machine learning.
+*Vienna, 2022*
+
+**ECNP Workshop for Early Career Scientists in Europe**, Selected as an Early Career Scientist. Presentation: Individual prediction of electroconvulsive therapy response using multicenter neuroimaging data.
 *Nice, 2019*
 
 **3rd Bi-Annual Meeting of the Dutch, German and Belgian ECT workgroups** University Psychiatric Center KU Leuven, campus Kortenberg
@@ -76,7 +83,7 @@ Guest lecture, MICAN MSc course, Education and Child Studies, Leiden University
 
 **Amsterdam Neuroscience Annual Meeting**, Johan Cruijff ArenA, Amsterdam Poster on ENIGMA-OCD classification, and a Pecha Kucha presentation on
 the ENIGMA-OCD working group. 
-*Amsterdam, 2018*.
+*Amsterdam, 2018*
 
 **2nd Bergen workshop of the Global ECT-MRI Collaboration (GEMRIC)**, 
 *Bergen, 2018*

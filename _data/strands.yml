@@ -41,13 +41,19 @@ items:
   - title: "Diagnostic biomarkers in OCD and anxiety"
     layout: fig-right
     text: >-
-      Pooling scans across ENIGMA-OCD sites, I look at how brain anatomy and
-      connectivity differ in OCD, and whether those differences could ever
-      <strong>support a diagnosis</strong>.
+      Pooling scans across the ENIGMA-OCD and ENIGMA-Anxiety consortia, I look
+      at how brain anatomy and connectivity differ in OCD and anxiety
+      disorders, and whether those differences could ever <strong>support a
+      diagnosis</strong>.
     finding: >-
-      In 1,024 patients and 1,028 controls from 28 sites, the clearest
-      differences sat in sensorimotor networks rather than the fronto-striatal
-      circuits that dominate models of the disorder.
+      In OCD, the clearest differences in connectivity sat in sensorimotor
+      networks rather than the fronto-striatal circuits that dominate models of
+      the disorder (<a href="https://doi.org/10.1038/s41380-023-02077-0">Molecular
+      Psychiatry, 2023</a>). In 3,343 young people from 32 sites, models using
+      the whole brain told those with an anxiety disorder from those without
+      only modestly, though better than any single brain measure
+      (<a href="https://doi.org/10.1038/s44220-023-00173-2">Nature Mental
+      Health, 2024</a>).
     figure:
       src: /assets/images/figures/fig-ocd-network-chord.png
       alt: >-

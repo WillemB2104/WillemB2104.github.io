@@ -168,7 +168,43 @@ def subnetwork_spans(parcel_counts):
     return spans
 
 
-def draw_chord(ax, pairs, spans):
+def draw_ribbons(circos, pairs, spans, size=lambda n: n):
+    """One ribbon per pair of subnetworks; its width grows with size(number of region pairs in it)."""
+    counts = Counter()
+    for p in pairs:
+        a, b = sorted([p.sub_a, p.sub_b], key=lambda x: (spans[x][0], spans[x][1]))
+        counts[(a, b, p.sign)] += 1
+    ends = {}                                   # subnetwork -> [(ribbon, partner)]
+    for key in counts:
+        a, b, _ = key
+        ends.setdefault(a, []).append((key, b))
+        ends.setdefault(b, []).append((key, a))
+    gap, min_w = 0.4, 0.6
+    # one scale for all ribbons, so that the busiest subnetwork just fits its segment
+    scale = min((0.92 * (spans[sub][2] - spans[sub][1]) - len(e) * (gap + min_w)) /
+                sum(size(counts[k]) for k, _ in e) for sub, e in ends.items())
+    order = [b for b, _ in BROAD]
+    ring_pos = {sub: (order.index(spans[sub][0]), spans[sub][1]) for sub in spans}
+    place = {}
+    for sub, e in ends.items():
+        # ends sorted by where their partner sits on the ring, so ribbons cross less
+        e.sort(key=lambda x: (ring_pos[x[1]], x[0][2]))
+        widths = [min_w + scale * size(counts[k]) for k, _ in e]
+        _, lo, hi = spans[sub]
+        x = (lo + hi) / 2 - (sum(widths) + gap * (len(e) - 1)) / 2
+        for (k, _), w in zip(e, widths):
+            place.setdefault(k, []).append((spans[sub][0], x, x + w))
+            x += w + gap
+    for key in sorted(counts, key=lambda k: (k[2] == "higher", -counts[k])):
+        higher = key[2] == "higher"
+        col = HIGHER if higher else LOWER
+        ends_k = place[key] if len(place[key]) == 2 else place[key] * 2
+        circos.link(ends_k[0], ends_k[1], r1=91.2, r2=91.2, color=col,
+                    alpha=0.9 if higher else 0.55, ec=col, lw=0.3, height_ratio=0.5)
+    return counts
+
+
+def draw_chord(ax, pairs, spans, ribbons=False):
     by_region = bool(pairs) and isinstance(pairs[0], Pair)
     if not by_region:
         # Reported pairs: each band end sits on its broad network, centred on
@@ -205,7 +241,9 @@ def draw_chord(ax, pairs, spans):
         va = "bottom" if side <= 35 or side >= 325 else "top" if 145 <= side <= 215 else "center"
         circos.text(sec.name, r=113, deg=deg, size=11.5, color=TEXT, ha=ha, va=va,
                     multialignment="center" if ha == "center" else ha, linespacing=1.05)
-    if by_region:
+    if by_region and ribbons:
+        draw_ribbons(circos, pairs, spans)
+    elif by_region:
         places = region_places(pairs, spans)
 
         def end(r, w):
@@ -297,14 +335,14 @@ def draw_brain(ax, hemi, view, hemis):
     ax.set_aspect("equal"); ax.axis("off")
 
 
-def build_figure(pairs):
+def build_figure(pairs, ribbons=False):
     hemis, counts = surface_labels()
     spans = subnetwork_spans(counts)
     # The ring sits in the top part, with room around it for its labels; the
     # four surface views sit in a row underneath.
     fig = plt.figure(figsize=(5.6, 7.0))
     ax = fig.add_axes([0.17, 0.343, 0.66, 0.528], projection="polar")
-    draw_chord(ax, pairs, spans)
+    draw_chord(ax, pairs, spans, ribbons)
     for i, (h, v) in enumerate([("left", "lateral"), ("left", "medial"),
                                 ("right", "medial"), ("right", "lateral")]):
         draw_brain(fig.add_axes([0.02 + i * 0.245, 0.057, 0.225, 0.136]), h, v, hemis)
@@ -317,9 +355,11 @@ def build_figure(pairs):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--edges", help="CSV of significant region pairs: roi_a, roi_b, d")
+    ap.add_argument("--ribbons", action="store_true",
+                    help="with --edges: one ribbon per pair of subnetworks, its width the number of region pairs")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
-    fig = build_figure(pairs_from_csv(args.edges) if args.edges else REPORTED)
+    fig = build_figure(pairs_from_csv(args.edges) if args.edges else REPORTED, ribbons=args.ribbons)
     fig.savefig(args.out, transparent=True, dpi=300, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
     print("wrote", args.out)

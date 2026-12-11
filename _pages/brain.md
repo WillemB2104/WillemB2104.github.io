@@ -52,7 +52,7 @@ The dark spaces inside the brain are the ventricles, which are filled with **cer
 
 Deep in the centre sit the **thalamus** and, just in front and to either side, the **basal ganglia**: drag the crosshair into the middle of the axial view and they appear as paired grey masses, separated by a pale band of white matter, the internal capsule. Both of these are **subcortical structures**, literally, structures beneath the cortex. They also sit close to some of the questions I work on. The thalamus is the focus of one of my Generation R projects and has surfaced in my previous ENIGMA-OCD analyses; the basal ganglia anchor the fronto-striatal circuits that feature prominently in models of OCD.
 
-## From an images to measurements
+## From a images to measurements
 
 The scan above is a structural MRI, a snapshot. What it can tell us is
 anatomical. Depending on the question, it can be processed to identify tissue

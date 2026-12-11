@@ -1,9 +1,15 @@
 {% comment %}
   Overrides minimal-mistakes 4.28.1 _includes/page__hero.html.
 
-  Two modes:
-    - page.hero_home: the landing page hero (research question, actions, and
-      the portrait that the "About me" action reveals on hover).
+  Three modes:
+    - page.hero_scan: the landing page hero. The research question beside my
+      own scan, which assets/js/home-scan.js draws and animates from
+      page.hero_scan.data. Without JavaScript the canvases stay empty and the
+      question still reads on its own.
+    - page.hero_home: the previous landing hero (question, actions, and the
+      portrait that the "About me" action reveals on hover). Kept so the old
+      landing page can come back by swapping hero_scan for hero_home in
+      index.html.
     - everything else: the stock theme markup, unchanged, so any other page
       that sets a header keeps working exactly as before.
 {% endcomment %}
@@ -29,11 +35,42 @@
 
 {% assign image_description = image_description | markdownify | strip_html | strip_newlines | escape_once %}
 
-<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}{% if page.hero_home %} hero-home{% endif %}"
+<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}{% if page.hero_home %} hero-home{% endif %}{% if page.hero_scan %} hero-scan{% endif %}"
+  {% if page.hero_scan %}data-scan="{{ page.hero_scan.data | relative_url }}"{% endif %}
   style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if overlay_img_path %}background-image: {% if overlay_filter %}{{ overlay_filter }}, {% endif %}url('{{ overlay_img_path }}');{% endif %}"
 >
 
-{% if page.hero_home %}
+{% if page.hero_scan %}
+  {% assign hero = page.hero_scan %}
+  <div class="wrapper hero-scan__inner">
+    <div class="hero-scan__text">
+      <h1 id="page-title" class="hero-scan__question" itemprop="headline">{{ hero.question | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
+      {% if hero.intro %}
+        <p class="hero-scan__intro">{{ hero.intro | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+      {% endif %}
+    </div>
+
+    <div class="hero-scan__viewer">
+      <div class="hero-scan__frame">
+        <canvas class="hero-scan__canvas" width="69" height="87" role="img" aria-label="{{ hero.scan_alt | escape }}"></canvas>
+        <span class="hero-scan__ch-x" aria-hidden="true"></span>
+        <span class="hero-scan__ch-y" aria-hidden="true"></span>
+        <span class="hero-scan__vox" aria-hidden="true"></span>
+      </div>
+      <div class="hero-scan__caption">
+        <canvas class="hero-scan__locator" width="87" height="70" aria-hidden="true"></canvas>
+        <div>
+          <p>{{ hero.caption }}</p>
+          <p class="hero-scan__links">
+            <a href="{{ hero.link | relative_url }}">{{ hero.link_label | default: "See it in 3D" }}</a>
+            <button type="button" class="anim-toggle" data-anim-toggle>Pause animations</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% elsif page.hero_home %}
   {% assign hero = page.hero_home %}
   <div class="wrapper">
       <div class="hero-home__text">

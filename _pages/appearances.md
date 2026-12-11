@@ -2,7 +2,7 @@
 title: "Talks & Media"
 permalink: /media/
 layout: single
-author_profile: true
+author_profile: false
 toc: true
 toc_label: "On this page"
 toc_sticky: true
@@ -94,7 +94,7 @@ Using Structural Neuroimaging Data, a Benchmark for ENIGMA.
 
 ## Teaching and supervision
 
-**Daily supervisor and co-promotor** of a Phd candidate,
+**Daily supervisor and co-promotor** of a PhD candidate,
 *Biotype-based personalised rTMS treatment in OCD*,
 Amsterdam UMC (2026 - present)
 

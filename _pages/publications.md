@@ -2,7 +2,7 @@
 title: "Publications"
 permalink: /publications/
 layout: single
-author_profile: true
+author_profile: false
 toc: true
 toc_label: "By year"
 toc_sticky: true
@@ -48,7 +48,7 @@ week, with metadata and citation counts from Crossref. My name is shown in
 {% when 'dissertation-thesis' %}<span class="pub-tag">Thesis</span>
 {% when 'conference-paper' %}<span class="pub-tag">Conference paper</span>
 {% endcase %}
-{% if p.url != "" %}[{% if p.doi != "" %}doi:{{ p.doi }}{% else %}link{% endif %}]({{ p.url }}){% endif %}{% if p.citations > 0 %} <span class="pub-cites">({{ p.citations }} citations)</span>{% endif %}
+{% if p.url != "" %}[{% if p.doi != "" %}doi:{{ p.doi }}{% else %}link{% endif %}]({{ p.url }}){% endif %}{% if p.citations > 0 %} <span class="pub-cites">({{ p.citations }} citation{% if p.citations != 1 %}s{% endif %})</span>{% endif %}
 {: .pub-entry}
 
 {% endfor %}

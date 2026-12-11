@@ -2,7 +2,7 @@
 title: "Research"
 permalink: /research/
 layout: single
-author_profile: true
+author_profile: false
 toc: true
 toc_label: "Research themes"
 toc_sticky: true
@@ -48,15 +48,16 @@ relay station deep in the brain, in relation to wider brain development, and
 another examining brain maturation in relation to obsessive-compulsive
 symptoms.
 
-At Leiden University, I work with Dr. Moji Aghajani on similar questions in adolescent anxiety, using data from the **ENIGMA-Anxiety** consortium.
+At Leiden University, I work with Dr. Moji Aghajani on similar questions in adolescent anxiety, using data from the **ENIGMA-Anxiety** consortium. Its data are cross-sectional, one scan per person, so there the models chart where each young person sits rather than how they change.
 
 Related work uses **brain-age modelling**. A model learns to guess a person's
 age from their brain scan alone; applied to a new individual, the gap between
 the guessed age and their real age becomes a simple summary of whether their
 brain looks older or younger than expected.
 
-In the largest study of its kind, covering 4,312 young people from 92 sites in
-the ENIGMA-Anxiety consortium, the brains of young people with an anxiety
+In the largest study of its kind, covering 4,312 young people from 92 sites (the
+hospitals and research centres that contributed scans) in the ENIGMA-Anxiety
+consortium, the brains of young people with an anxiety
 disorder looked slightly older on average than expected for their age. The
 effect is small and cannot diagnose individuals, and a single scan cannot show
 whether these brains actually mature faster, which is exactly why following the
@@ -73,10 +74,10 @@ Can a brain scan tell us whether someone has a psychiatric disorder?
 
 Working with the **ENIGMA-OCD** consortium, I tested this on the largest dataset
 then available: scans of brain anatomy from 2,304 people with OCD and 2,068
-healthy controls, collected at 36 institutes around the world.
+healthy controls, collected at 36 sites around the world.
 
 The result was informative in an unexpected way. Models trained to recognise
-OCD from brain anatomy did not hold up when tested on scans from hospitals they
+OCD from brain anatomy did not hold up when tested on scans from sites they
 had not seen before. But models distinguishing medicated from unmedicated
 patients worked considerably better, revealing widespread differences in brain
 anatomy associated with medication use. The lesson: the differences between
@@ -130,8 +131,8 @@ Diagnosis is only one challenge. Clinicians usually know who is unwell. What the
 My clearest example is **electroconvulsive therapy (ECT)**, one of the most effective treatments for patients with treatment-resistant depression (TRD), who have not responded to prior medication and therapy. Working within the **Global ECT-MRI Collaboration (GEMRIC)**, I built
 models that combine brain structure, brain activity and clinical information to
 predict, before treatment begins, who will recover. At the larger contributing
-centres these predictions were right substantially more often than chance, and
-crucially they remained informative when tested on hospitals the models had
+sites these predictions were right substantially more often than chance, and
+crucially they remained informative when tested on sites the models had
 never seen.
 
 {% include figure-credit.html
@@ -172,12 +173,12 @@ directly.
 {% include figure-credit.html
    src="/assets/images/figures/fig-generalisation.png"
    alt="Boxplots of classification AUC for ten machine learning algorithms under three cross-validation schemes. Internal validation clusters near 0.6; leave-one-site-out validation drops to around chance level."
-   caption="Telling OCD from controls with ten different algorithms. Tested against the data they were built on (light and green boxes), all perform above chance; tested on hospitals they had never seen (dark boxes), performance drops to a coin flip. How a model is tested, not which algorithm is used, decides whether it generalises."
+   caption="Telling OCD from controls with ten different algorithms. Tested against the data they were built on (light and green boxes), all perform above chance; tested on sites they had never seen (dark boxes), performance drops to a coin flip. How a model is tested, not which algorithm is used, decides whether it generalises."
    credit="Bruin et al. (2020), Translational Psychiatry"
    url="https://doi.org/10.1038/s41398-020-01013-y"
    licence="CC BY 4.0" %}
 
-Data pooled from dozens of hospitals arrive with dozens of differences:
+Data pooled from dozens of sites arrive with dozens of differences:
 different scanners, different scanning protocols, different patient
 populations, different diagnostic habits. Rather than treating all of that
 variation as a nuisance, my work examines how it shapes the measurements and
@@ -198,7 +199,8 @@ checking a model against the data it was built from.
 
 My analysis code and preprocessing pipelines are [openly available](https://github.com/WillemB2104) where possible. Making methods inspectable and reproducible is part of the same goal: developing neuroimaging biomarkers that are not only statistically interesting, but robust enough to be useful beyond the dataset in which they were developed.
 
-## Towards individualised psychiatry
+## What connects them
+{: .no_toc}
 
 What connects these projects is a focus on understanding psychiatric illness at the level of the **individual**.
 

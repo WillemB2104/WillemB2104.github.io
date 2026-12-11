@@ -1,0 +1,119 @@
+# The four research strands on the landing page, read by
+# _includes/home-strands.html. Edit the words here; the layout of each strand
+# is set by `layout`:
+#   panel       full-width band with the trajectory illustration on the right
+#   fig-right   text on the left, figure on the right
+#   fig-left    figure on the left, text on the right
+#   wide        heading and text in a row, a wide figure underneath
+# `finding` is the one-sentence result shown under each strand's text.
+# Figures take the same fields as _includes/figure-credit.html.
+
+heading: "Four strands of work"
+intro: >-
+  Each runs through large international consortia, in which dozens of
+  sites, the hospitals and research centres that collect the scans, pool their
+  data. And each asks the same question of the brain: does it tell us
+  something about this one person?
+
+items:
+  - title: "Brain development and individual trajectories"
+    layout: panel
+    text: >-
+      Normative models chart how brains typically develop, so <strong>one young
+      person's scan</strong> can be read against thousands of others. In ENIGMA-Anxiety
+      we are building them for anxiety and across disorders, from one scan per
+      person; following the same children over time, as in the Generation R
+      cohort, shows whether brain differences come before symptoms or after.
+    finding: >-
+      In a brain-age study of 4,312 young people in ENIGMA-Anxiety, those with
+      an anxiety disorder had slightly older-looking brains on average: real,
+      but far too small to diagnose anyone.
+    illustration:
+      alt: >-
+        Illustration of a normative model: measurement points travel along
+        individual trajectories through a band of centile curves for a brain
+        measure by age. Teal points stay within the band; one trajectory
+        leaves it and turns amber.
+      caption: >-
+        An illustration, not real data: the band is the range expected at each
+        age, and each dot is one visit to the scanner.
+
+  - title: "Diagnostic biomarkers in OCD and anxiety"
+    layout: fig-right
+    text: >-
+      Pooling scans across ENIGMA-OCD sites, I look at how brain anatomy and
+      connectivity differ in OCD, and whether those differences could ever
+      <strong>support a diagnosis</strong>.
+    finding: >-
+      In 1,024 patients and 1,028 controls from 28 sites, the clearest
+      differences sat in sensorimotor networks rather than the fronto-striatal
+      circuits that dominate models of the disorder.
+    figure:
+      src: /assets/images/figures/fig-ocd-network-chord.png
+      alt: >-
+        A chord diagram of brain networks arranged in a circle: visual,
+        sensorimotor, dorsal attention, salience and ventral attention, limbic,
+        control, default, temporoparietal, subcortex and cerebellum, each split
+        into its Yeo subnetworks (A, B, C) in the atlas colours. Blue bands join
+        networks where connectivity was lower in OCD, many of them within and
+        around the sensorimotor networks; two orange bands mark higher
+        connectivity, between subcortex and sensorimotor, and between salience
+        and visual. Below, four views of the brain's surface show where each
+        of the 17 networks lies, in the same colours.
+      caption: >-
+        Network pairs whose connectivity differed between 1,024 people with OCD
+        and 1,028 controls, as reported in the paper. Bands join the broad
+        networks named outside the ring; the coloured segments and the brains
+        below show Yeo's 17 networks within them. Each band marks a reported
+        difference, not its size.
+      credit: "Bruin et al. (2023), Molecular Psychiatry"
+      url: "https://doi.org/10.1038/s41380-023-02077-0"
+      licence: "CC BY 4.0"
+    legend:
+      - { swatch: "#6f9beb", label: "Lower in OCD" }
+      - { swatch: "#f0a848", label: "Higher in OCD" }
+
+  - title: "Predicting treatment outcome"
+    layout: fig-left
+    text: >-
+      Scans taken before treatment might show <strong>who is likely to benefit</strong> from
+      ECT, CBT or esketamine, so that people spend less time on treatments
+      that won't work for them.
+    finding: >-
+      A model of ECT outcome predicted recovery above chance and held up at
+      sites it had never seen.
+    figure:
+      src: /assets/images/figures/fig-ect-networks-tl.png
+      alt: >-
+        Axial brain slices of a network centred on the temporal lobes, one of
+        the two networks that contributed most to predicting recovery with ECT.
+      caption: >-
+        A temporal-lobe network, one of the two that contributed most to
+        predicting who recovers with ECT.
+      credit: "Bruin et al. (2023), Psychological Medicine"
+      url: "https://doi.org/10.1017/S0033291723002040"
+      licence: "CC BY"
+
+  - title: "Making biomarkers generalisable"
+    layout: wide
+    text: >-
+      Scanners, protocols and patients differ from site to site. I test every
+      model on data from <strong>sites it has not seen</strong>, and share the analysis pipelines openly on
+      GitHub.
+    finding: >-
+      Ten algorithms told OCD from controls above chance on the data they were
+      built on, and fell to a coin flip on sites they had never seen.
+    figure:
+      src: /assets/images/figures/fig-generalisation-ranges.png
+      alt: >-
+        Three horizontal bars of classification accuracy (AUC). Tested on the
+        same sites they were built on, the ten algorithms reached 0.57 to 0.62
+        with equal folds and 0.56 to 0.62 with varying folds; tested on sites
+        the models never saw,
+        they reached 0.51 to 0.54, next to the chance line at 0.5.
+      caption: >-
+        Each bar spans the ten algorithms' mean accuracy. How a model is
+        tested, not which algorithm is used, decides whether it generalises.
+      credit: "Bruin et al. (2020), Translational Psychiatry"
+      url: "https://doi.org/10.1038/s41398-020-01013-y"
+      licence: "CC BY 4.0"

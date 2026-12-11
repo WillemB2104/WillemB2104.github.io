@@ -31,11 +31,16 @@ $type-size-6: 0.78em;   // small print, captions
 // --- TYPEFACES -------------------------------------------------------------
 // Loaded in _includes/head/custom.html. If you change a family here, change
 // the Google Fonts link there too or it will fall back to a system font.
-$sans-serif: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-  Roboto, sans-serif;
+// Literata (a serif drawn for long reading on screens) carries headings and
+// body text; Atkinson Hyperlegible (drawn for low-vision readers) carries
+// navigation, captions, buttons and other interface text. The previous pair,
+// for going back: "Space Grotesk" headings and "IBM Plex Sans" for the rest.
+$serif: "Literata", Georgia, "Times New Roman", serif;
+$sans-serif: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont,
+  "Segoe UI", Roboto, sans-serif;
 $monospace: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-$header-font-family: "Space Grotesk", $sans-serif;
-$global-font-family: $sans-serif;
+$header-font-family: $serif;
+$global-font-family: $serif;
 $caption-font-family: $sans-serif;
 
 // --- PALETTE ---------------------------------------------------------------
@@ -82,9 +87,10 @@ $info-color: $expected;
 // ---------------------------------------------------------------------------
 
 // Emphasis ------------------------------------------------------------------
-// Bold text carries the amber accent. Links stay teal so that "important"
-// and "clickable" remain visually distinct. To make links amber too, change
-// $link-color to $deviation in the dials above.
+// Bold text carries the amber accent: the few words in a paragraph that stand
+// out, as the individual stands out from the expected range in the hero
+// animation. Keep it to a phrase or two per paragraph, or it stops standing
+// out. Links stay teal, so "important" and "clickable" remain distinct.
 .page__content {
   strong, b { color: $deviation; font-weight: 600; }
 }
@@ -424,15 +430,18 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
     min-width: 0;
   }
 
+  // A real heading now (the section has one card), in sentence case. The
+  // border and padding undo the theme's h2 rule inside .page__content.
   .home-card__label {
     margin: 0;
+    padding: 0;
+    border: 0;
     font-family: $header-font-family;
-    font-size: 0.74rem;
+    font-size: 1.15rem;
     line-height: 1.4;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: $expected;
+    letter-spacing: -0.01em;
+    color: $text-color;
   }
 
   // The first line of every column has to start at the same height. That needs
@@ -481,7 +490,7 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   .home-card__pub-meta {
     display: block;
     margin-top: 0.3em;
-    font-family: $monospace;
+    font-family: $sans-serif;
     font-size: 0.76rem;
     line-height: 1.5;
     color: $muted-text-color;
@@ -513,8 +522,7 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
 
 @media (min-width: 48em) {
   .home-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 2.4em;
+    max-width: 42em;
 
     .home-card { border-bottom: 0; }
   }
@@ -533,11 +541,19 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   font-size: 0.85em;
 }
 
+// Filled, so the one next step is obvious at a glance; .btn--quiet stays
+// outlined. Dark text on teal is about 9:1.
 .btn--primary {
-  background-color: transparent;
+  background-color: $expected;
   border: 1px solid $expected;
-  color: $expected;
-  &:hover { background-color: $expected; color: $deep-slate; }
+  color: $deep-slate;
+  font-weight: 600;
+  &:hover,
+  &:focus-visible {
+    background-color: lighten($expected, 10%);
+    border-color: lighten($expected, 10%);
+    color: $deep-slate;
+  }
 }
 
 // Secondary action. Same size as the primary button so the hero row stays
@@ -551,6 +567,14 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
     border-color: rgba(63, 208, 201, 0.55);
     color: $expected;
   }
+}
+
+// Pages without the author sidebar ------------------------------------------
+// The theme still reserves the sidebar's column, which leaves the text floating
+// in the middle. Hang it off the masthead's left edge instead; the table of
+// contents follows it on the right as before.
+@include breakpoint($large) {
+  #main:not(:has(> .sidebar)) > .page { float: inline-start; }
 }
 
 // Sidebar -------------------------------------------------------------------
@@ -649,7 +673,7 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   border-radius: 0 4px 4px 0;
   font-size: 0.9em;
 
-  strong, b { color: $deviation; }
+  strong, b { color: #eef2f7; }
 }
 
 // Publications --------------------------------------------------------------
@@ -667,14 +691,16 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   border-top: 1px solid $hairline;
   margin-top: 0;
 
+  // Left-aligned on the same edge as the masthead: both are capped at
+  // $max-width with 1em of padding.
   footer {
-    text-align: center;
-    max-width: 100%;
+    text-align: left;
+    max-width: $max-width;
     padding-top: 1.6em;
     padding-bottom: 1.6em;
   }
 
-  a { font-family: $monospace; font-size: 0.95rem; }
+  a { font-family: $sans-serif; font-size: 0.95rem; }
 
   .site-footer__identity { margin: 0 0 0.9em; }
 
@@ -698,7 +724,7 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   .page__footer-follow ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.3em 1.3em;
     margin: 0 0 0.9em;
   }
@@ -714,7 +740,7 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   }
 
   .page__footer-copyright {
-    font-family: $monospace;
+    font-family: $sans-serif;
     font-size: 0.78rem;
     color: $muted-text-color;
 
@@ -870,4 +896,228 @@ html { scroll-behavior: smooth; }
   color: $muted-text-color;
   border-bottom: 1px solid $hairline;
   padding-bottom: 0.45em;
+}
+
+// ===========================================================================
+//  LANDING PAGE: scan hero, about, strands, latest papers.
+//  Markup: _includes/page__hero.html (hero_scan), index.html,
+//  _includes/home-strands.html, _includes/home-latest.html.
+//  Behaviour: assets/js/home-scan.js. Words: index.html and _data/strands.yml.
+//  Deleting this block (and the hero_scan front matter) undoes the design.
+// ===========================================================================
+
+$bright-text: #eef2f7;   // headings on the landing page
+$soft-text:   #a9b6c6;   // secondary paragraphs on the landing page
+
+// The masthead sits on the scan's black, so header and hero read as one viewer.
+.layout--splash:has(.hero-scan) .masthead { background-color: #000; border-bottom: 0; }
+
+// --- Hero -------------------------------------------------------------------
+.page__hero--overlay.hero-scan {
+  overflow: hidden;              // clips the crosshair lines to the hero
+  margin-bottom: 0;
+  padding: 1.8em 0 2.6em;
+  color: $text-color;
+
+  a { color: $link-color; text-shadow: none; }
+  a:hover { color: $link-color-hover; }
+}
+
+.hero-scan__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 3em 4em; }
+
+.hero-scan__text { flex: 1 1 26em; min-width: 0; position: relative; z-index: 2; }
+
+.hero-scan__question {
+  margin: 0;
+  max-width: 14em;
+  font-family: $header-font-family;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.9vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: $bright-text;
+  text-shadow: none;
+}
+
+.hero-scan__intro {
+  margin: 1.9em 0 0;
+  max-width: 30em;
+  font-family: $sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: $soft-text;
+}
+
+.hero-scan__viewer { flex: 0 1 440px; min-width: 0; position: relative; z-index: 1; }
+.hero-scan__frame { position: relative; aspect-ratio: 69 / 87; }
+
+.hero-scan__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  image-rendering: pixelated; cursor: crosshair; touch-action: none;
+}
+
+// Crosshair lines run across the whole hero, like a viewer's; the hero clips them.
+.hero-scan__ch-x, .hero-scan__ch-y { position: absolute; background: rgba($expected, 0.3); pointer-events: none; }
+.hero-scan__ch-x { top: -200vh; bottom: -200vh; width: 1px; left: 32%; }
+.hero-scan__ch-y { left: -200vw; right: -200vw; height: 1px; top: 48%; }
+.hero-scan__vox { position: absolute; box-shadow: 0 0 0 2px $expected; pointer-events: none; }
+
+.hero-scan__caption {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 1em;
+  margin-top: 0.9em;
+  font-family: $sans-serif; font-size: 0.875rem; line-height: 1.45;
+  color: $muted-text-color;
+
+  p { margin: 0; }
+}
+
+.hero-scan__locator {
+  flex: 0 0 84px; width: 84px; height: auto; aspect-ratio: 87 / 70;
+  image-rendering: pixelated; border: 1px solid $hairline;
+}
+
+.hero-scan__links {
+  display: flex; flex-wrap: wrap; gap: 0 1.1em;
+  a, button { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+.hero-scan--nodata .hero-scan__viewer { display: none; }
+
+// Text button that pauses and resumes the landing page's animations.
+.anim-toggle {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: $muted-text-color; text-decoration: underline;
+  &:hover { color: $link-color-hover; }
+}
+
+// --- About ------------------------------------------------------------------
+// .page__content in front: the theme zeroes the top margin of the content's first child.
+.page__content .home-about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2em 4.5em; margin: 5em 0 4.5em; }
+
+// Round, in a thin ring with a 5 px gap, as on the About page.
+.home-about__portrait {
+  flex: 0 0 200px; width: 200px; height: 200px;
+  box-sizing: border-box; padding: 5px;
+  border: 1px solid $hairline; border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-about__text { flex: 1 1 28em; min-width: 0; max-width: 41em; }
+.page__content .home-about__lead { margin: 0 0 1.1em; font-size: 1.4rem; line-height: 1.5; color: $bright-text; }
+.page__content .home-about__body { margin: 0; font-size: 1.08rem; line-height: 1.7; color: $soft-text; }
+.page__content .home-about__more { margin: 1em 0 0; font-family: $sans-serif; }
+
+// --- Strands ----------------------------------------------------------------
+.home-strands__head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8em 4.5em;
+  margin-bottom: 0.5em;
+}
+.page__content .home-strands__head h2 {
+  margin: 0; padding: 0; border: 0;
+  font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 400; line-height: 1.05;
+  letter-spacing: -0.01em; color: $bright-text;
+}
+.page__content .home-strands__head p {
+  flex: 1 1 20em; max-width: 29em; margin: 0;
+  font-family: $sans-serif; font-size: 0.95rem; line-height: 1.55; color: $muted-text-color;
+}
+
+.strand { padding: 4.5em 0 1.5em; }
+.strand__inner { display: flex; flex-wrap: wrap; gap: 2em 4.5em; }
+.strand__text { min-width: 0; }
+.page__content .strand__text h3 { margin: 0 0 0.6em; font-size: 1.5rem; font-weight: 400; line-height: 1.3; color: $bright-text; }
+.page__content .strand__text p { margin: 0 0 0.9em; font-size: 1.06rem; line-height: 1.65; }
+.page__content .strand__text .strand__finding {
+  margin: 0; font-family: $sans-serif; font-size: 0.95rem; line-height: 1.55; color: $muted-text-color;
+}
+
+.strand__figure {
+  min-width: 0; margin: 0;
+  img, canvas { display: block; width: 100%; height: auto; }
+  figcaption {
+    margin-top: 0.8em; font-family: $sans-serif; font-size: 0.875rem; line-height: 1.5;
+    color: $muted-text-color;
+  }
+  .anim-toggle { display: block; min-height: 44px; }
+}
+.home-traj { aspect-ratio: 1200 / 440; }
+
+// the colour key, above its figure
+.strand__legend {
+  display: flex; flex-wrap: wrap; gap: 0.25em 1.4em; margin-bottom: 0.9em;
+  font-family: $sans-serif; font-size: 0.875rem; line-height: 1.5; color: $muted-text-color;
+  > span { display: inline-flex; align-items: center; gap: 0.5em; }
+}
+.swatch { display: inline-block; width: 14px; height: 10px; }
+.swatch--dot { width: 10px; height: 10px; border-radius: 50%; }
+.swatch--thin { height: 4px; }
+
+// panel: a full-width band, text on the left, the illustration on the right
+.strand--panel {
+  width: 100vw; margin-left: calc(50% - 50vw);
+  margin-top: 2em; padding: 3.5em 0 2.6em;
+  background: $panel-slate; border-top: 1px solid $hairline; border-bottom: 1px solid $hairline;
+
+  .strand__inner { max-width: $max-width; margin: 0 auto; padding: 0 1em; box-sizing: border-box; }
+  .strand__text { flex: 0 1 21em; }
+  .strand__figure { flex: 1 1 35em; }
+}
+
+// fig-right: text on the left, figure on the right
+.strand--fig-right {
+  .strand__inner { align-items: center; }
+  .strand__text { flex: 1 1 21em; max-width: 27em; }
+  .strand__figure { flex: 0 1 470px; }
+}
+
+// fig-left: figure on the left, text on the right, both on a shared bottom line.
+// row-reverse keeps the text first in reading order, so on a phone the heading
+// still comes before its figure.
+.strand--fig-left {
+  .strand__inner { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-end; }
+  .strand__figure { flex: 1 1 35em; max-width: 44em; }
+  .strand__text { flex: 1 1 20em; max-width: 25em; padding-bottom: 3.5em; }
+}
+
+// wide: heading beside the text, the figure underneath
+.strand--wide {
+  .strand__inner { flex-direction: column; flex-wrap: nowrap; gap: 1.8em; }
+  .strand__text {
+    display: grid; grid-template-columns: minmax(0, 20em) minmax(0, 39em); column-gap: 4.5em;
+    > * { grid-column: 2; }
+  }
+  .page__content & .strand__text h3, .strand__text h3 { grid-column: 1; grid-row: 1 / span 2; }
+  .strand__figure { max-width: 55em; }
+}
+
+.page__content .home-strands__more { margin: 1.6em 0 0; font-family: $sans-serif; }
+
+// --- Latest papers ------------------------------------------------------------
+.home-latest {
+  display: flex; flex-wrap: wrap; gap: 1.5em 4.5em;
+  margin-top: 3.5em; padding: 4em 0 4.5em;
+  border-top: 1px solid $hairline;
+}
+.page__content .home-latest h2 {
+  flex: 0 1 13em; margin: 0; padding: 0; border: 0;
+  font-size: 1.9rem; font-weight: 400; line-height: 1.2; color: $bright-text;
+}
+.home-latest__list { flex: 1 1 32em; min-width: 0; max-width: 47em; }
+.home-latest__paper { margin-bottom: 2.2em; }
+.page__content .home-latest__paper h3 { margin: 0 0 0.4em; font-size: 1.3rem; font-weight: 400; line-height: 1.4; }
+.page__content .home-latest__paper h3 a { color: $bright-text; text-decoration-color: $deviation; text-underline-offset: 4px; }
+.page__content .home-latest__paper h3 a:hover { color: $deviation; }
+.page__content .home-latest__meta {
+  margin: 0 0 0.5em; font-family: $sans-serif; font-size: 0.875rem; line-height: 1.5; color: $muted-text-color;
+  strong { color: $soft-text; }
+}
+.page__content .home-latest__more { margin: 0; font-family: $sans-serif; }
+
+// --- Phones -------------------------------------------------------------------
+@media (max-width: 37.5em) {
+  .strand--wide .strand__text { grid-template-columns: minmax(0, 1fr); }
+  .strand--wide .strand__text > *, .strand--wide .strand__text h3 { grid-column: 1; grid-row: auto; }
+  .home-about__portrait { flex-basis: 140px; width: 140px; height: 140px; }
+  .strand--fig-left .strand__text { padding-bottom: 0; }
 }

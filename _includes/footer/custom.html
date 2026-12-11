@@ -60,8 +60,8 @@
   var AMP_MULT = 7.5;   // relief height, in units of row spacing
   var LOCAL_W = 0.58;   // local versus global contrast in the tone map
   var DOME_W = 0.42;    // how much of the relief is the head's own volume
-  var PEAK = 0.26;      // brightest a row gets while crossing the head
-  var FACE_ALPHA = 0.3;// overall presence of the portrait: lower is fainter
+  var PEAK = 0.4;       // brightest a row gets while crossing the head
+  var FACE_ALPHA = 0.55;// overall presence of the portrait: lower is fainter
   var FACE_GROW = 2; // size, as a multiple of the band it is fitted into,
                         // capped at 94% of the hero height, which is what
                         // actually governs on a normal desktop
@@ -674,7 +674,10 @@
     play();
   }
 
-  if (document.body.classList.contains("layout--splash")) {
+  // The landing page now has the scan hero (assets/js/home-scan.js), so the
+  // portrait field runs only if the old hero_home hero is brought back; with
+  // the scan hero the masthead gets the same quiet strip as every other page.
+  if (document.body.classList.contains("layout--splash") && !document.querySelector(".hero-scan")) {
     createField(document.querySelector(".page__hero--overlay"), {
       face: true,
       lines: 15, deviators: 2, dotsPerLine: 2, dot: 2.3,
@@ -968,3 +971,7 @@
   });
 })();
 </script>
+
+{% if page.hero_scan %}
+<script src="{{ '/assets/js/home-scan.js' | relative_url }}" defer></script>
+{% endif %}

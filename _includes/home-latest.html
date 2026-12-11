@@ -1,0 +1,22 @@
+{% comment %}
+  "Latest papers" on the landing page: the two newest papers in
+  _data/publications.yml (refreshed weekly by scripts/fetch_orcid.py, newest
+  first), with full titles. Datasets and book chapters are skipped.
+{% endcomment %}
+
+<section class="home-latest" aria-labelledby="latest-heading">
+  <h2 id="latest-heading">Latest papers</h2>
+  <div class="home-latest__list">
+    {% assign shown = 0 %}
+    {% for pub in site.data.publications %}
+      {% if shown >= 2 %}{% break %}{% endif %}
+      {% if pub.type == "data-set" or pub.type == "book-chapter" %}{% continue %}{% endif %}
+      <article class="home-latest__paper">
+        <h3><a href="{{ pub.url }}">{{ pub.title }}</a></h3>
+        <p class="home-latest__meta">{% if pub.journal and pub.journal != "" %}{{ pub.journal }}, {% endif %}{{ pub.year }}. {{ pub.authors_short }}</p>
+      </article>
+      {% assign shown = shown | plus: 1 %}
+    {% endfor %}
+    <p class="home-latest__more"><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+  </div>
+</section>

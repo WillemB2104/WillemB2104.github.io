@@ -61,7 +61,7 @@ Psychiatric diagnosis rests on the subjective assessment of symptoms. Patients s
 
 The answer was neither a clean yes or no. Biomarkers that at first glance 
 looked convincing in one dataset often do not hold when tested on data 
-collected from new hospitals, and much of what made prediction hard was not noise 
+collected at new sites (other hospitals and research centres), and much of what made prediction hard was not noise 
 but the sheer variety among patients themselves. That experience has shaped 
 how I work since: large samples, rigorous external validation, reproducibility, and a 
 lasting interest in how exactly patients differ so much from one another in the first place.
@@ -69,7 +69,7 @@ lasting interest in how exactly patients differ so much from one another in the 
 ## Consortium work
 
 Much of my work runs through international consortia, in which
-dozens of hospitals and institutes pool their brain scans to answer questions
+dozens of sites pool their brain scans to answer questions
 none of them could answer alone. I've led and coordinated analyses within
 [**ENIGMA**](https://enigma.ini.usc.edu/), across both the
 [ENIGMA-OCD](https://enigma.ini.usc.edu/ongoing/enigma-ocd-working-group/) and
@@ -84,7 +84,7 @@ For ENIGMA-OCD, I led the consortium’s first mega-analysis of functional MRI i
 
 This kind of work often looks unglamorous, but it is what allows the field to
 move forward: agreeing on shared standardized protocols, reconciling data collected in
-different ways at different hospitals, and building analyses that hold up across
+different ways at different sites, and building analyses that hold up across
 populations rather than fitting the quirks of one scanner in one place. 
 
 My collaboration with **Prof. Paul Thompson**, director of ENIGMA, has been

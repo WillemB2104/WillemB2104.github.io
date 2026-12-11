@@ -2,7 +2,7 @@
 title: "Curriculum Vitae"
 permalink: /cv/
 layout: single
-author_profile: true
+author_profile: false
 ---
 
 [Download CV (PDF)](/assets/files/Bruin_Willem_CV.pdf){: .btn .btn--primary}

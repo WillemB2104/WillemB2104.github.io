@@ -1,0 +1,61 @@
+{% comment %}
+  The four research strands on the landing page, from _data/strands.yml.
+  Each strand's `layout` picks one of four compositions, so the section does
+  not read as a grid of identical cards. Styles: "Landing: strands" in
+  assets/css/main.scss.
+{% endcomment %}
+{% assign s = site.data.strands %}
+
+<section class="home-strands" aria-labelledby="strands-heading">
+  <header class="home-strands__head">
+    <h2 id="strands-heading">{{ s.heading }}</h2>
+    {% if s.intro %}<p>{{ s.intro }}</p>{% endif %}
+  </header>
+
+  {% for item in s.items %}
+    <div class="strand strand--{{ item.layout }}">
+      <div class="strand__inner">
+        <div class="strand__text">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+          {% if item.finding %}<p class="strand__finding">{{ item.finding }}</p>{% endif %}
+        </div>
+
+        {% if item.illustration %}
+          <figure class="strand__figure">
+            <div class="strand__legend">
+              <span><span class="swatch swatch--dot" style="background: #3fd0c9" aria-hidden="true"></span>Within range</span>
+              <span><span class="swatch swatch--dot" style="background: #f0a848" aria-hidden="true"></span>Outside it</span>
+            </div>
+            <canvas class="home-traj" width="1200" height="440" role="img" aria-label="{{ item.illustration.alt | strip | escape }}"></canvas>
+            <figcaption>
+              {{ item.illustration.caption }}
+              <button type="button" class="anim-toggle" data-anim-toggle>Pause animations</button>
+            </figcaption>
+          </figure>
+        {% elsif item.figure %}
+          {% assign f = item.figure %}
+          <figure class="strand__figure">
+            {% comment %} The colour key sits above the picture it explains. {% endcomment %}
+            {% if item.legend %}
+              <div class="strand__legend">
+                {% for l in item.legend %}
+                  <span><span class="swatch{% if l.thin %} swatch--thin{% endif %}" style="background: {{ l.swatch }}" aria-hidden="true"></span>{{ l.label }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <img src="{{ f.src | relative_url }}" alt="{{ f.alt | strip | escape }}" loading="lazy">
+            <figcaption>
+              {{ f.caption }}
+              {% if f.credit %}
+                <span class="fig-source">{% if f.url %}<a href="{{ f.url }}">{{ f.credit }}</a>{% else %}{{ f.credit }}{% endif %}{% if f.licence %}, {{ f.licence }}{% endif %}.</span>
+              {% endif %}
+            </figcaption>
+          </figure>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <p class="home-strands__more"><a href="{{ '/research/' | relative_url }}">More on my research</a></p>
+</section>

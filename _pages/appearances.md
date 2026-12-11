@@ -94,9 +94,9 @@ Using Structural Neuroimaging Data, a Benchmark for ENIGMA.
 
 ## Teaching and supervision
 
-**PhD candidate**, daily supervisor and co-promotor
+**Daily supervisor and co-promotor** of a Phd candidate,
 *Biotype-based personalised rTMS treatment in OCD*,
-Amsterdam UMC (2025 - present)
+Amsterdam UMC (2026 - present)
 
 **Guest lecturer**, Leiden University, MSc Education and Child Studies
 *Machine Learning for Precision Psychiatry* (2024 - Present)

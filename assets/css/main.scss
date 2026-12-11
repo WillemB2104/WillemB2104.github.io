@@ -569,14 +569,6 @@ h1, h2, h3, h4, .page__title, .archive__item-title {
   }
 }
 
-// Pages without the author sidebar ------------------------------------------
-// The theme still reserves the sidebar's column, which leaves the text floating
-// in the middle. Hang it off the masthead's left edge instead; the table of
-// contents follows it on the right as before.
-@include breakpoint($large) {
-  #main:not(:has(> .sidebar)) > .page { float: inline-start; }
-}
-
 // Sidebar -------------------------------------------------------------------
 // Below 925px the theme switches the sidebar to a horizontal author header,
 // where a large avatar breaks the layout. Keep it small there and only enlarge

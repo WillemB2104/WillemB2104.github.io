@@ -20,24 +20,27 @@ Two modes:
 
        python scripts/plot_ocd_chord.py
 
-2. With the study's results: each band attaches to the exact subnetworks of
-   its regions, its width is the number of significant region pairs between
-   those two subnetworks, and its colour their direction.
+2. With the study's results: one line per significant pair of regions, as in
+   the paper's figure. Each region has its own place on its subnetwork's
+   segment, in the order of the connectivity matrix
+   (scripts/data/bruin2023_roi_order.tsv); blue = lower in OCD, orange = higher.
 
-       python scripts/plot_ocd_chord.py --edges results/significant_edges.csv
+       python scripts/ocd_edges_from_lme.py path/to/LME_results.csv
+       python scripts/plot_ocd_chord.py --edges scripts/data/ocd_fc_significant_pairs.csv
 
-   The CSV needs three columns: roi_a, roi_b, d. roi_a and roi_b are region
-   labels; d is Cohen's d (negative = lower in OCD). Schaefer labels such as
-   17Networks_LH_SomMotA_1 are mapped to their network automatically; labels
-   containing "Cereb" go to Cerebellum and anything else to Subcortex, unless
-   you add it to EXTRA_LABELS below.
+   The CSV needs roi_a, roi_b and d (Cohen's d, negative = lower in OCD), and
+   may give network_a and network_b; ocd_edges_from_lme.py writes all five.
+   Without network columns, Schaefer labels such as 17Networks_LH_SomMotA_1
+   are mapped to their network automatically, Buckner and other cerebellar
+   labels to Cerebellum, and anything else to Subcortex, unless you add it to
+   EXTRA_LABELS below.
 
 Needs: pip install pycirclize nilearn matplotlib numpy pandas
 (nilearn downloads the Schaefer 2018 atlas once, about 5 MB; the fsaverage5
 surface it maps it onto comes with nilearn.)
 """
 import argparse
-from collections import Counter
+from collections import Counter, namedtuple
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -107,18 +110,48 @@ def network_of(label):
     parts = label.split("_")
     if label.startswith("17Networks_") and len(parts) > 2 and parts[2] in SUB_OF:
         return parts[2]
-    return "Cerebellum" if "cereb" in label.lower() else "Subcortex"
+    low = label.lower()
+    return "Cerebellum" if ("cereb" in low or "buckner" in low) else "Subcortex"
+
+
+ROI_ORDER = Path(__file__).resolve().parent / "data" / "bruin2023_roi_order.tsv"
+RENAME = {"Sub-Cortical": "Subcortex"}       # the study's network names, where they differ
+Pair = namedtuple("Pair", "roi_a roi_b sub_a sub_b sign")
 
 
 def pairs_from_csv(path):
+    """One Pair per significant region pair in the CSV."""
     import pandas as pd
-    order = [s for _, subs in BROAD for s in subs]
     df = pd.read_csv(path)
-    counts = Counter()
-    for a, b, d in df[["roi_a", "roi_b", "d"]].itertuples(index=False):
-        na, nb = sorted([network_of(str(a)), network_of(str(b))], key=order.index)
-        counts[(na, nb, "lower" if d < 0 else "higher")] += 1
-    return [(a, b, s, n) for (a, b, s), n in counts.items()]
+    has_nets = {"network_a", "network_b"} <= set(df.columns)
+    pairs = []
+    for row in df.itertuples(index=False):
+        a, b = str(row.roi_a), str(row.roi_b)
+        na = RENAME.get(row.network_a, row.network_a) if has_nets else network_of(a)
+        nb = RENAME.get(row.network_b, row.network_b) if has_nets else network_of(b)
+        pairs.append(Pair(a, b, na, nb, "lower" if row.d < 0 else "higher"))
+    return pairs
+
+
+def region_places(pairs, spans):
+    """(sector, centre, slot width) of every region: an equal share of its subnetwork's segment."""
+    regions = {}
+    if ROI_ORDER.exists():
+        import pandas as pd
+        order = pd.read_csv(ROI_ORDER, sep="\t", comment="#")
+        for r, n in zip(order.roi, order.network):
+            regions.setdefault(RENAME.get(n, n), []).append(r)
+    for p in pairs:
+        for r, sub in ((p.roi_a, p.sub_a), (p.roi_b, p.sub_b)):
+            if r not in regions.setdefault(sub, []):
+                regions[sub].append(r)
+    places = {}
+    for sub, rs in regions.items():
+        broad, lo, hi = spans[sub]
+        step = (hi - lo) / len(rs)
+        for k, r in enumerate(rs):
+            places[r] = (broad, lo + (k + 0.5) * step, step)
+    return places
 
 
 def subnetwork_spans(parcel_counts):
@@ -136,30 +169,21 @@ def subnetwork_spans(parcel_counts):
 
 
 def draw_chord(ax, pairs, spans):
-    weighted = any(len(p) == 4 for p in pairs)
-    pairs = [p if len(p) == 4 else (*p, 1) for p in pairs]
-    biggest = max(p[3] for p in pairs)
-    foot = {p: (5 + 16 * p[3] / biggest) if weighted else 11 for p in pairs}
+    by_region = bool(pairs) and isinstance(pairs[0], Pair)
+    if not by_region:
+        # Reported pairs: each band end sits on its broad network, centred on
+        # it, with the ends on one network side by side.
+        foot = 11
+        need = Counter()
+        for p in pairs:
+            need[p[0]] += foot + 3
+            need[p[1]] += foot + 3
+        cursor = {name: SIZE.get(name, 100) / 2 - (need[name] - 3) / 2 for name in need}
 
-    # A band end sits on a broad network (reported pairs) or on one subnetwork
-    # (--edges); the ends on each are centred on it, side by side.
-    def unit(name):
-        if name in spans:
-            return spans[name][1], spans[name][2]
-        return 0.0, SIZE.get(name, 100)
-    need = Counter()
-    for p in pairs:
-        need[p[0]] += foot[p] + 3
-        need[p[1]] += foot[p] + 3
-    cursor = {}
-    for name in need:
-        lo, hi = unit(name)
-        cursor[name] = (lo + hi) / 2 - (need[name] - 3) / 2
-
-    def slot(name, w):
-        start = cursor[name]
-        cursor[name] += w + 3
-        return (spans[name][0] if name in spans else name), start, start + w
+        def slot(name, w):
+            start = cursor[name]
+            cursor[name] += w + 3
+            return name, start, start + w
 
     circos = Circos({b: SIZE.get(b, 100) for b in BROAD_NAMES}, space=3.2, start=-90, end=270)
     for sec in circos.sectors:
@@ -171,8 +195,9 @@ def draw_chord(ax, pairs, spans):
             if len(subs) > 1:
                 ring.text(LETTER.get(s, s[-1]), x=(lo + hi) / 2, r=105.5, size=10.5, color=MUTED,
                           adjust_rotation=False, ha="center", va="center")
-        # the broad network as a whole: a line just inside its segments
-        sec.add_track((89.6, 90.2)).axis(fc=MUTED, ec="none", alpha=0.7)
+        if not by_region:
+            # the broad network as a whole: a line just inside its segments
+            sec.add_track((89.6, 90.2)).axis(fc=MUTED, ec="none", alpha=0.7)
         # names stay upright, anchored on their side of the ring
         deg = sum(sec.deg_lim) / 2
         side = deg % 360
@@ -180,11 +205,25 @@ def draw_chord(ax, pairs, spans):
         va = "bottom" if side <= 35 or side >= 325 else "top" if 145 <= side <= 215 else "center"
         circos.text(sec.name, r=113, deg=deg, size=11.5, color=TEXT, ha=ha, va=va,
                     multialignment="center" if ha == "center" else ha, linespacing=1.05)
-    for p in sorted(pairs, key=lambda q: q[2] == "higher"):   # orange on top
-        a, b, sign, _ = p
-        col = HIGHER if sign == "higher" else LOWER
-        circos.link(slot(a, foot[p]), slot(b, foot[p]), r1=88.5, r2=88.5, color=col,
-                    alpha=0.85 if sign == "higher" else 0.55, ec=col, lw=0.5, height_ratio=0.5)
+    if by_region:
+        places = region_places(pairs, spans)
+
+        def end(r, w):
+            sector, centre, step = places[r]
+            w = min(w, 0.9 * step)
+            return sector, centre - w / 2, centre + w / 2
+        for p in sorted(pairs, key=lambda q: q.sign == "higher"):   # orange on top
+            higher = p.sign == "higher"
+            col = HIGHER if higher else LOWER
+            w = 1.5 if higher else 0.9
+            circos.link(end(p.roi_a, w), end(p.roi_b, w), r1=91.2, r2=91.2, color=col,
+                        alpha=0.95 if higher else 0.4, ec=col, lw=0.2, height_ratio=0.5)
+    else:
+        for p in sorted(pairs, key=lambda q: q[2] == "higher"):   # orange on top
+            a, b, sign = p
+            col = HIGHER if sign == "higher" else LOWER
+            circos.link(slot(a, foot), slot(b, foot), r1=88.5, r2=88.5, color=col,
+                        alpha=0.85 if sign == "higher" else 0.55, ec=col, lw=0.5, height_ratio=0.5)
     circos.plotfig(ax=ax)
 
 

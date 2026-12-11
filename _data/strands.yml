@@ -54,18 +54,20 @@ items:
         A chord diagram of brain networks arranged in a circle: visual,
         sensorimotor, dorsal attention, salience and ventral attention, limbic,
         control, default, temporoparietal, subcortex and cerebellum, each split
-        into its Yeo subnetworks (A, B, C) in the atlas colours. Blue bands join
-        networks where connectivity was lower in OCD, many of them within and
-        around the sensorimotor networks; two orange bands mark higher
-        connectivity, between subcortex and sensorimotor, and between salience
-        and visual. Below, four views of the brain's surface show where each
-        of the 17 networks lies, in the same colours.
+        into its Yeo subnetworks (A, B, C) in the atlas colours. 189 thin lines
+        join pairs of brain regions. Almost all are blue, lower connectivity in
+        OCD, and more than half run within and between the two sensorimotor
+        subnetworks; others join the hippocampus and thalamus to cortex, and the
+        posterior cingulate to the default network. Two orange lines mark
+        higher connectivity: right thalamus with sensorimotor cortex, and
+        prefrontal salience with dorsal attention. Below, four views of the
+        brain's surface show where each of the 17 networks lies, in the same
+        colours.
       caption: >-
-        Network pairs whose connectivity differed between 1,024 people with OCD
-        and 1,028 controls, as reported in the paper. Bands join the broad
-        networks named outside the ring; the coloured segments and the brains
-        below show Yeo's 17 networks within them. Each band marks a reported
-        difference, not its size.
+        Each line is a pair of brain regions whose connectivity differed
+        between 903 people with OCD and 914 controls from 23 sites (FDR q &lt;
+        0.05/24), drawn between the regions' Yeo networks. The brains below
+        show where those networks lie.
       credit: "Bruin et al. (2023), Molecular Psychiatry"
       url: "https://doi.org/10.1038/s41380-023-02077-0"
       licence: "CC BY 4.0"

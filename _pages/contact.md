@@ -11,7 +11,7 @@ Have a question, an idea, or an interest in my work? Feel free to get in touch. 
 
 I hold positions at two institutions, so either address will reach me.
 
-**Amsterdam UMC**, Department of Psychiatry
+**Amsterdam UMC** (location VUmc), Departments of Psychiatry and Anatomy & Neurosciences
 [w.b.bruin@amsterdamumc.nl](mailto:w.b.bruin@amsterdamumc.nl)
 
 **Leiden University**, Institute of Education & Child Studies
@@ -19,12 +19,10 @@ I hold positions at two institutions, so either address will reach me.
 
 ## Elsewhere
 
-| | |
-|---|---|
-| **ORCID** | [0000-0002-0672-8903](https://orcid.org/0000-0002-0672-8903) |
-| **Google Scholar** | [Profile](https://scholar.google.nl/citations?user=TUq1H20AAAAJ&hl=en) |
-| **GitHub** | [WillemB2104](https://github.com/WillemB2104) |
-| **LinkedIn** | [willem-bruin](https://www.linkedin.com/in/willem-bruin-b2a2b6ba/) |
+- **ORCID:** [0000-0002-0672-8903](https://orcid.org/0000-0002-0672-8903)
+- **Google Scholar:** [Profile](https://scholar.google.nl/citations?user=TUq1H20AAAAJ&hl=en)
+- **GitHub:** [WillemB2104](https://github.com/WillemB2104)
+- **LinkedIn:** [willem-bruin](https://www.linkedin.com/in/willem-bruin-b2a2b6ba/)
 
 Staff pages:
 [Amsterdam UMC](https://pure.amsterdamumc.nl/en/persons/willem-bruin/) and

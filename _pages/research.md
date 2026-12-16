@@ -8,17 +8,11 @@ toc_label: "Research themes"
 toc_sticky: true
 ---
 
-Psychiatry still relies largely on what patients report about their symptoms to diagnose and treat mental disorders. But two people with the same diagnosis can look very different, while the same symptoms can occur across different disorders, making misdiagnosis possible. Treatment decisions also largely follow general guidelines rather than information measured in the individual patient. This can mean delays in finding the right treatment, or receiving a treatment that was never likely to work.
+Psychiatric diagnosis and treatment rely on symptoms, clinical history and the judgement of experienced clinicians. Yet people with the same diagnosis can differ considerably, and similar symptoms can occur across different disorders. Treatment decisions also rely largely on general guidelines, which cannot always account for these individual differences.
 
-My research asks whether measurements of the brain can add something useful.
+My research asks whether measurements of the brain can add useful information: helping explain why psychiatric conditions develop differently between people, improving our understanding of diagnosis, and identifying which treatments are more likely to work for whom.
 
-Can we sharpen diagnosis, explain why some people develop psychiatric disorders
-while others do not, and predict which treatment will work for a given patient?
-{: .lead-question}
-
-I work across obsessive-compulsive, anxiety and mood disorders, using brain
-scans from thousands of people, machine learning, and studies that follow the
-same individuals over many years.
+I study these questions across obsessive-compulsive, anxiety and mood disorders, combining brain scans from thousands of people with machine learning and longitudinal studies that follow individuals over time.
 
 Four strands run through this work.
 
@@ -94,13 +88,11 @@ disorder's biology, in other words, may reach further than the standard models
 suggest.
 
 {% include figure-credit.html
-   src="/assets/images/figures/fig-ocd-connectome.png"
-   alt="Two panels. Above, the 400-parcel functional atlas mapped onto 17 resting-state networks, shown on inflated brain surfaces with a colour key. Below, a circular connectogram in which each arc is a connection differing between OCD patients and controls; blue arcs mark lower connectivity and are densest within the sensorimotor networks."
-   caption="Connections differing between 1,024 patients with OCD and 1,028 controls across 28 sites. Blue arcs mark lower connectivity in patients. The densest cluster sits within the sensorimotor networks (SomMotA and SomMotB, upper left) rather than in the fronto-striatal circuitry that dominates existing models of the disorder."
-   credit="Bruin et al. (2023), Molecular Psychiatry"
-   url="https://doi.org/10.1038/s41380-023-02077-0"
-   licence="CC BY 4.0"
-   light="true" %}
+   src="/assets/images/figures/fig-ocd-network-chord.png"
+   alt="A ring of brain networks, each split into its Yeo subnetworks (A, B, C) in the atlas colours, with 200 thin lines joining pairs of brain regions. Almost all are blue, lower connectivity in OCD, and nearly two thirds run within and between the two sensorimotor subnetworks at the upper left; others join the hippocampus and thalamus to cortex, and the posterior cingulate to the default network. Six orange lines mark higher connectivity: the thalamus with sensorimotor cortex, and the right medial prefrontal cortex with extrastriate visual cortex. Below, four views of the brain's surface show where each of the 17 networks lies, in the same colours."
+   caption="Each line is a pair of brain regions whose connectivity differed between 1,024 people with OCD and 1,028 controls from 28 sites (FDR q &lt; 0.05/24). Blue lines mark lower connectivity in patients, orange higher. Nearly two thirds sit within and between the two sensorimotor networks (SomMotA and SomMotB, upper left) rather than in the fronto-striatal circuitry that dominates existing models of the disorder."
+   credit="Figure by W.B. Bruin, from the results of Bruin et al. (2023), Molecular Psychiatry"
+   url="https://doi.org/10.1038/s41380-023-02077-0" %}
 
 I then extended this approach to anxiety disorders in young people, using
 scans from 3,343 participants aged 10 to 25 across 32 sites. Models that
@@ -126,7 +118,7 @@ Key papers
 
 ## Predicting treatment outcome
 
-Diagnosis is only one challenge. Clinicians usually know who is unwell. What they cannot know in advance is **which treatment is likely to work for which patient**. Choosing the wrong treatment can cost months, years, or, in some cases, a life.
+Diagnosis is only one challenge. Clinicians usually know who is unwell. What they cannot know in advance is **which treatment is likely to work for which patient**. Finding a treatment that works can take months or years, and for some patients that delay carries serious risk.
 
 My clearest example is **electroconvulsive therapy (ECT)**, one of the most effective treatments for patients with treatment-resistant depression (TRD), who have not responded to prior medication and therapy. Working within the **Global ECT-MRI Collaboration (GEMRIC)**, I built
 models that combine brain structure, brain activity and clinical information to
@@ -145,8 +137,8 @@ never seen.
 
 ECT is a setting where a prediction like this could genuinely matter: the
 treatment is demanding for patients and hospitals alike, its effects when it
-works are substantial, and an MRI scan is cheap compared with the cost and
-burden of a full treatment course. It is a concrete example of where a
+works are substantial, and an MRI scan adds little to the cost and burden of
+a full treatment course. It is a concrete example of where a
 validated brain measure could one day help decide who should be offered which
 treatment.
 
@@ -156,7 +148,7 @@ I have also conducted a randomised controlled trial in OCD examining how pharmac
 
 Most recently, I am a co-investigator on a project funded by the **ZonMw Neuropsychoanalyse Fonds** investigating the brain dynamics underlying **esketamine treatment** in depression. Esketamine acts far more rapidly than conventional antidepressants, which makes it an unusually informative setting for asking what changes in the brain when a treatment works, and how quickly.
 
-Key papers
+Key paper
 {: .section-label}
 
 - Bruin et al. (2023). *Development and validation of a multimodal neuroimaging biomarker for electroconvulsive therapy outcome in depression: a multicenter machine learning analysis.* **Psychological Medicine.**
@@ -170,13 +162,13 @@ scanned on a different machine. This is one of the central challenges in
 psychiatric neuroimaging, and much of my methodological work confronts it
 directly.
 
-{% include figure-credit.html
-   src="/assets/images/figures/fig-generalisation.png"
-   alt="Boxplots of classification AUC for ten machine learning algorithms under three cross-validation schemes. Internal validation clusters near 0.6; leave-one-site-out validation drops to around chance level."
-   caption="Telling OCD from controls with ten different algorithms. Tested against the data they were built on (light and green boxes), all perform above chance; tested on sites they had never seen (dark boxes), performance drops to a coin flip. How a model is tested, not which algorithm is used, decides whether it generalises."
-   credit="Bruin et al. (2020), Translational Psychiatry"
-   url="https://doi.org/10.1038/s41398-020-01013-y"
-   licence="CC BY 4.0" %}
+<figure class="fig-credit fig-credit--interactive">
+{% include generalisation-plot.html %}
+<figcaption>
+<span class="fig-caption">Telling OCD from controls with ten classifiers in the complete ENIGMA-OCD sample; each dot is one test fold. Tested on new participants from the same sites, most classifiers did better than chance; tested on sites they had never seen, none did better than a coin flip. How a model is tested, not which algorithm is used, decides whether it generalises.</span>
+<span class="fig-source"><a href="https://doi.org/10.1038/s41398-020-01013-y">Figure by W.B. Bruin, from the results of Bruin et al. (2020), Translational Psychiatry</a></span>
+</figcaption>
+</figure>
 
 Data pooled from dozens of sites arrive with dozens of differences:
 different scanners, different scanning protocols, different patient

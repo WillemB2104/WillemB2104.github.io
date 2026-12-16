@@ -12,6 +12,10 @@ Part of the work is explaining it both within and beyond academia: to clinicians
 
 ## Interviews and public engagement
 
+**Nieuw Nederlands onderzoek naar hersenleeftijd zet belangrijke stap naar meer maatwerk in de psychiatrie**
+*National Geographic Netherlands*, December 2026. On our Nature Mental Health study of brain age in 4,312 young people from the ENIGMA-Anxiety consortium, which I coordinated with Moji Aghajani. In Dutch.
+[Read it in full](https://www.nationalgeographic.nl/wetenschap/a74660708/universiteit-leiden-hersenleeftijd-angstige-jongeren)
+
 **Hoe oud is je brein? Bij angstige jongeren net wat ouder dan hun paspoort zegt**
 *Leiden University*, December 2026. On our Nature Mental Health study of 'brain age' in 4,312 young people from 92 sites in the ENIGMA-Anxiety consortium, the largest of its kind: on average, the brains of young people with an anxiety disorder look slightly older than expected for their age. I coordinated the study with Moji Aghajani. In Dutch.
 [Read it in full](https://www.universiteitleiden.nl/nieuws/2026/12/hoe-oud-is-je-brein-bij-angstige-jongeren-net-wat-ouder-dan-hun-paspoort-zegt)

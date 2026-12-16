@@ -44,7 +44,11 @@
                 {% endfor %}
               </div>
             {% endif %}
-            <img src="{{ f.src | relative_url }}" alt="{{ f.alt | strip | escape }}" loading="lazy">
+            {% if f.interactive == "generalisation" %}
+              {% include generalisation-plot.html hide=f.hide %}
+            {% else %}
+              <img src="{{ f.src | relative_url }}" alt="{{ f.alt | strip | escape }}" loading="lazy">
+            {% endif %}
             <figcaption>
               {{ f.caption }}
               {% if f.credit %}

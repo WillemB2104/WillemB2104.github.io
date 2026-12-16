@@ -11,8 +11,8 @@ toc_sticky: true
 I'm a postdoctoral researcher in **precision psychiatry**: the effort to tailor
 psychiatric diagnosis and treatment to the individual patient, rather than to
 the average of many. I hold positions at
-[Amsterdam UMC](https://pure.amsterdamumc.nl/en/persons/willem-bruin/),
-Department of Psychiatry, and at
+[Amsterdam UMC](https://pure.amsterdamumc.nl/en/persons/willem-bruin/)
+(location VUmc), Departments of Psychiatry and Anatomy & Neurosciences, and at
 [Leiden University](https://www.universiteitleiden.nl/en/staffmembers/willem-bruin),
 Institute of Education & Child Studies.
 
@@ -59,8 +59,8 @@ Outcome using Machine Learning](https://pure.uva.nl/ws/files/163646716/Thesis.pd
 
 Psychiatric diagnosis rests on the subjective assessment of symptoms. Patients sharing the same diagnosis can look very different from one another, while symptoms often overlap across disorders, making misdiagnosis possible. Treatment guidelines largely follow a one-size-fits-all logic, which for some patients means delayed treatment or a treatment that was never going to work. The thesis asked whether machine learning applied to neuroimaging data could produce generalisable **biomarkers**, objective measurements of the brain that could help identify, distinguish, or predict something about an individual patient to aid clinical decision-making.
 
-The answer was neither a clean yes or no. Biomarkers that at first glance 
-looked convincing in one dataset often do not hold when tested on data 
+The answer was neither a clean yes nor a clean no. Biomarkers that at first glance 
+looked convincing in one dataset often did not hold when tested on data 
 collected at new sites (other hospitals and research centres), and much of what made prediction hard was not noise 
 but the sheer variety among patients themselves. That experience has shaped 
 how I work since: large samples, rigorous external validation, reproducibility, and a 
@@ -78,12 +78,12 @@ groups, and within [**GEMRIC**](https://mmiv.no/gemric/), a global collaboration
 studying electroconvulsive therapy, together spanning more than seventy sites
 worldwide.
 
-For ENIGMA-OCD, I led the consortium’s first mega-analysis of functional MRI in which data from thousands of individuals at sites around the world were processed with one shared pipeline. That approach has since been adopted by other working groups.
+Within ENIGMA-OCD, I developed the consortium's first shared framework for analysing resting-state fMRI data across participating sites. The framework enabled coordinated analyses across thousands of individuals and was subsequently adopted by more than ten other ENIGMA working groups.
 
 {% include collaboration-map.html %}
 
 This kind of work often looks unglamorous, but it is what allows the field to
-move forward: agreeing on shared standardized protocols, reconciling data collected in
+move forward: agreeing on shared standardised protocols, reconciling data collected in
 different ways at different sites, and building analyses that hold up across
 populations rather than fitting the quirks of one scanner in one place. 
 

@@ -1113,3 +1113,90 @@ $soft-text:   #a9b6c6;   // secondary paragraphs on the landing page
   .home-about__portrait { flex-basis: 140px; width: 140px; height: 140px; }
   .strand--fig-left .strand__text { padding-bottom: 0; }
 }
+
+/* ==========================================================================
+   INTERACTIVE GENERALISATION FIGURE (_includes/generalisation-plot.html)
+   ========================================================================== */
+
+.gen-plot {
+  position: relative;
+  margin: 0;
+
+  &__chart { overflow-x: auto; }
+
+  &__chart svg {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    font-family: $sans-serif;
+    touch-action: manipulation;
+  }
+
+  &__picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 0.45em;
+    margin-top: 0.75em;
+
+    // one button per test: pressed shows it, unpressed hides it
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      min-height: 32px;
+      font-family: $sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: $text-color;
+      background: transparent;
+      border: 1px solid $hairline;
+      border-radius: 999px;
+      padding: 0.3em 0.85em;
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+
+      &:hover { border-color: $muted-text-color; }
+      &[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
+      &:focus-visible { outline: 2px solid $expected; outline-offset: 2px; }
+    }
+  }
+
+  &__swatch {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+  }
+
+  & &__note {   // two classes, to beat `.page__content p`
+    flex-basis: 100%;
+    margin: 0.35em 0 0;
+    font-family: $sans-serif;
+    font-size: 0.75rem;
+    color: $muted-text-color;
+  }
+
+  &__tip {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 10px));
+    padding: 0.3em 0.6em;
+    font-family: $sans-serif;
+    font-size: 0.78rem;
+    width: max-content;
+    max-width: min(24em, 88vw);
+    text-align: center;
+    color: $text-color;
+    background: #0d1118;
+    border: 1px solid $hairline;
+    border-radius: 4px;
+  }
+
+  // shown only if D3 or the data cannot load (two classes, to beat
+  // `.fig-credit img` and `.strand__figure img`)
+  & &__fallback { display: none; }
+  &--failed &__fallback { display: block; }
+  &--failed &__picker { display: none; }
+}

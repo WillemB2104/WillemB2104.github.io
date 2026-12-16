@@ -67,7 +67,8 @@ the data or the design changes. Each script explains itself at the top.
 |---|---|---|
 | Brain slices in the hero (`assets/data/brain-axial.json`) | `make_brain_slices.py` | `assets/data/brain.nii.gz` |
 | OCD connectome (`fig-ocd-network-chord.png`) | `ocd_edges_from_lme.py`, then `plot_ocd_chord.py --edges` | `LME_results.csv` from the ENIGMA-OCD study |
-| Generalisation result (`fig-generalisation-ranges.png`) | `plot_generalisation.py` | AUC ranges printed in Bruin et al. (2020) |
+| Generalisation result, interactive (`assets/data/generalisation-folds.json`, drawn by `assets/js/generalisation-plot.js`) | `make_generalisation_data.py` | Cross-validation results of Bruin et al. (2020): `.npz` files for nine classifiers, fold AUCs of the neural network |
+| Generalisation result, static fallback (`fig-generalisation-ranges.png`) | `plot_generalisation.py` | `assets/data/generalisation-folds.json` |
 
 They need Python with `numpy pandas matplotlib nibabel nilearn pycirclize`:
 
@@ -139,7 +140,7 @@ Several different things live in this repo, under different licences.
 | Code (Liquid includes, `main.scss`, `assets/js/`, the `/brain/` viewer script, `scripts/`) | MIT |
 | `assets/data/brain.nii.gz` and `brain-axial.json` | My own defaced T1 and slices drawn from it, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mine to give, and deliberately given. |
 | `scripts/data/` | Region labels and summary statistics from Bruin et al. (2023), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the paper. |
-| Figures drawn by `scripts/` (`fig-ocd-network-chord.png`, `fig-generalisation-ranges.png`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit me and the paper each one draws on. |
+| Figures drawn by `scripts/` (`fig-ocd-network-chord.png`, `fig-generalisation-ranges.png`, the interactive generalisation figure and its data) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit me and the paper each one draws on. |
 | Other figures in `assets/images/figures/` | Rights sit with the publisher. Licence via `_includes/figure-credit.html`. |
 | Photographs (`hero-portrait.*`, `profile*.jpg`, `bio-photo.jpg`, `thesis-cover.jpg`) | All rights reserved. |
 
@@ -151,7 +152,7 @@ The Minimal Mistakes theme is
 copyright (c) 2013-2024 Michael Rose and contributors.
 
 [NiiVue](https://github.com/niivue/niivue) (BSD-2-Clause) powers the `/brain/`
-viewer. [pyCirclize](https://github.com/moshi4/pyCirclize) (MIT) and
+viewer, and [D3](https://d3js.org/) (ISC) draws the interactive generalisation figure. [pyCirclize](https://github.com/moshi4/pyCirclize) (MIT) and
 [nilearn](https://nilearn.github.io/) (BSD-3-Clause) draw the connectome figure,
 with the [Schaefer 2018](https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal)
 atlas (MIT) on nilearn's fsaverage5 surface.

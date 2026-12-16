@@ -12,7 +12,7 @@ author_profile: false
 **Postdoctoral Researcher**, Leiden University, Institute of Education & Child
 Studies (2023–present)
 
-**Postdoctoral Researcher**, Amsterdam UMC - location VUmc, Department of Psychiatry
+**Postdoctoral Researcher**, Amsterdam UMC, location VUmc, Departments of Psychiatry and Anatomy & Neurosciences
 (2025–present)
 
 **PhD in Psychiatry**, Amsterdam UMC / University of Amsterdam (2024)

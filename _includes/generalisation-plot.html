@@ -1,0 +1,22 @@
+{% comment %}
+  Interactive figure of how well ten classifiers told OCD from controls in
+  each cross-validation fold (Bruin et al., 2020): box plots per classifier
+  for three ways of testing, every fold drawn as a dot, as in the paper's
+  Figure 1. On a phone it redraws as one row per classifier.
+  Optional parameter: hide="varying" starts with that test hidden.
+  Data: assets/data/generalisation-folds.json, written by
+  scripts/make_generalisation_data.py. Drawn by assets/js/generalisation-plot.js
+  with D3, loaded from jsdelivr like NiiVue on the My Brain page. If D3 cannot
+  load, the static figure below is shown instead.
+{% endcomment %}
+<div class="gen-plot" data-src="{{ '/assets/data/generalisation-folds.json' | relative_url }}" data-layout="boxes"{% if include.hide %} data-hide="{{ include.hide }}"{% endif %}>
+  <div class="gen-plot__chart" role="img"
+       aria-label="Box plots of the AUC for telling OCD from controls, one dot per test fold, for ten classifiers each tested three ways. Tested on the same sites with ten folds of fixed size, classifier means were 0.57 to 0.62 and seven of ten were above chance after correction. With folds of varying size, means were 0.57 to 0.62 and none were above chance after correction. Tested on sites the models had never seen, means fell to 0.51 to 0.54, close to the chance level of 0.5, and none were above chance."></div>
+  <div class="gen-plot__picker" aria-label="Show or hide each test"></div>
+  <div class="gen-plot__tip" aria-hidden="true" hidden></div>
+  <img class="gen-plot__fallback" src="{{ '/assets/images/figures/fig-generalisation-ranges.png' | relative_url }}"
+       alt="Box plots of the AUC per test fold for ten classifiers. Tested on the same sites, classifier means were 0.57 to 0.62; tested on sites the models never saw, they were 0.51 to 0.54, close to the chance level of 0.5."
+       loading="lazy">
+  <noscript><img src="{{ '/assets/images/figures/fig-generalisation-ranges.png' | relative_url }}" alt="AUC per test fold for ten classifiers and three ways of testing"></noscript>
+</div>
+<script type="module" src="{{ '/assets/js/generalisation-plot.js' | relative_url }}"></script>

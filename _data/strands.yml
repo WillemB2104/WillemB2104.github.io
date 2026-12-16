@@ -57,26 +57,14 @@ items:
     figure:
       src: /assets/images/figures/fig-ocd-network-chord.png
       alt: >-
-        A chord diagram of brain networks arranged in a circle: visual,
-        sensorimotor, dorsal attention, salience and ventral attention, limbic,
-        control, default, temporoparietal, subcortex and cerebellum, each split
-        into its Yeo subnetworks (A, B, C) in the atlas colours. 189 thin lines
-        join pairs of brain regions. Almost all are blue, lower connectivity in
-        OCD, and more than half run within and between the two sensorimotor
-        subnetworks; others join the hippocampus and thalamus to cortex, and the
-        posterior cingulate to the default network. Two orange lines mark
-        higher connectivity: right thalamus with sensorimotor cortex, and
-        prefrontal salience with dorsal attention. Below, four views of the
-        brain's surface show where each of the 17 networks lies, in the same
-        colours.
+        A ring of brain networks, each split into its Yeo subnetworks (A, B, C) in the atlas colours, with 200 thin lines joining pairs of brain regions. Almost all are blue, lower connectivity in OCD, and nearly two thirds run within and between the two sensorimotor subnetworks at the upper left; others join the hippocampus and thalamus to cortex, and the posterior cingulate to the default network. Six orange lines mark higher connectivity: the thalamus with sensorimotor cortex, and the right medial prefrontal cortex with extrastriate visual cortex. Below, four views of the brain's surface show where each of the 17 networks lies, in the same colours.
       caption: >-
         Each line is a pair of brain regions whose connectivity differed
-        between 903 people with OCD and 914 controls from 23 sites (FDR q &lt;
-        0.05/24), drawn between the regions' Yeo networks. The brains below
+        between 1,024 people with OCD and 1,028 controls from 28 sites (FDR q
+        &lt; 0.05/24), drawn between the regions' Yeo networks. The brains below
         show where those networks lie.
-      credit: "Bruin et al. (2023), Molecular Psychiatry"
+      credit: "Figure by W.B. Bruin, from the results of Bruin et al. (2023), Molecular Psychiatry"
       url: "https://doi.org/10.1038/s41380-023-02077-0"
-      licence: "CC BY 4.0"
     legend:
       - { swatch: "#6f9beb", label: "Lower in OCD" }
       - { swatch: "#f0a848", label: "Higher in OCD" }
@@ -109,19 +97,16 @@ items:
       model on data from <strong>sites it has not seen</strong>, and share the analysis pipelines openly on
       GitHub.
     finding: >-
-      Ten algorithms told OCD from controls above chance on the data they were
-      built on, and fell to a coin flip on sites they had never seen.
+      With ten equal folds from the same sites, seven of the ten algorithms
+      told OCD from controls better than chance; on sites they had never seen,
+      all fell to a coin flip.
     figure:
+      interactive: generalisation
+      hide: varying
       src: /assets/images/figures/fig-generalisation-ranges.png
-      alt: >-
-        Three horizontal bars of classification accuracy (AUC). Tested on the
-        same sites they were built on, the ten algorithms reached 0.57 to 0.62
-        with equal folds and 0.56 to 0.62 with varying folds; tested on sites
-        the models never saw,
-        they reached 0.51 to 0.54, next to the chance line at 0.5.
       caption: >-
-        Each bar spans the ten algorithms' mean accuracy. How a model is
-        tested, not which algorithm is used, decides whether it generalises.
-      credit: "Bruin et al. (2020), Translational Psychiatry"
+        Each dot is one test fold of one of ten classifiers in the complete
+        ENIGMA-OCD sample. How a model is tested, not which algorithm is used,
+        decides whether it generalises.
+      credit: "Figure by W.B. Bruin, from the results of Bruin et al. (2020), Translational Psychiatry"
       url: "https://doi.org/10.1038/s41398-020-01013-y"
-      licence: "CC BY 4.0"
